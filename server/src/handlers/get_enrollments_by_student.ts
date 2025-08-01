@@ -1,9 +1,20 @@
 
+import { db } from '../db';
+import { enrollmentsTable, classesTable, coursesTable, usersTable } from '../db/schema';
 import { type Enrollment } from '../schema';
+import { eq } from 'drizzle-orm';
 
 export async function getEnrollmentsByStudent(studentId: number): Promise<Enrollment[]> {
-  // This is a placeholder declaration! Real code should be implemented here.
-  // The goal of this handler is fetching all enrollments for a specific student.
-  // Should include class and course information through relations.
-  return [];
+  try {
+    // Fetch enrollments for the specific student
+    const results = await db.select()
+      .from(enrollmentsTable)
+      .where(eq(enrollmentsTable.student_id, studentId))
+      .execute();
+
+    return results;
+  } catch (error) {
+    console.error('Failed to fetch enrollments for student:', error);
+    throw error;
+  }
 }

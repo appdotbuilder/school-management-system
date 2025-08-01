@@ -1,9 +1,19 @@
 
+import { db } from '../db';
+import { classesTable } from '../db/schema';
 import { type Class } from '../schema';
+import { eq } from 'drizzle-orm';
 
 export async function getClasses(): Promise<Class[]> {
-  // This is a placeholder declaration! Real code should be implemented here.
-  // The goal of this handler is fetching all active classes from the database.
-  // Should include course and teacher information through relations.
-  return [];
+  try {
+    const results = await db.select()
+      .from(classesTable)
+      .where(eq(classesTable.is_active, true))
+      .execute();
+
+    return results;
+  } catch (error) {
+    console.error('Failed to fetch classes:', error);
+    throw error;
+  }
 }
